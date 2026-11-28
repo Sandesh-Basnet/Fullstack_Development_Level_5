@@ -9,7 +9,6 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
   <!-- Header -->
   <header>
     <div class="site-wrapper header-inner">
@@ -17,9 +16,9 @@
         <img src="assets/images/logo-horizontal-light-trimmed.png" alt="Kastra Offensive Defense logo" width="352" height="109">
         <span class="brand-tagline">Gyan Bahadur Learning Platform</span>
       </div>
-      <nav aria-label="Main Navigation">
+      <nav>
         <ul>
-          <li><a href="#home" aria-current="page">Home</a></li>
+          <li><a class="active" href="#home">Home</a></li>
           <li><a href="#resources">Resources</a></li>
           <li><a href="#challenges">Challenges</a></li>
           <li><a href="#tools">Tools</a></li>
@@ -33,7 +32,7 @@
   <div class="site-wrapper page-layout">
     <main id="main-content">
       <!-- Home -->
-      <section id="home" aria-labelledby="home-heading">
+      <section id="home">
         <article class="hero-banner">
           <h1 id="home-heading">Offensive Security Fundamentals</h1>
           <p>Learn ethical exploitation techniques through structured beginner guides and modular CTF challenges.</p>
@@ -43,7 +42,7 @@
         </article>
       </section>
       <!-- Resources -->
-      <section id="resources" aria-labelledby="resources-heading">
+      <section id="resources">
         <h2 id="resources-heading">Curated Resources</h2>
         <div class="cards-grid">
           <article class="card">
@@ -103,7 +102,7 @@
         </div>
       </section>
       <!-- Challenges -->
-      <section id="challenges" aria-labelledby="challenges-heading">
+      <section id="challenges">
         <h2 id="challenges-heading">CTF Categories</h2>
         <div class="challenges-grid">
           <article class="challenge-box span-two">
@@ -159,7 +158,7 @@
         </div>
       </section>
       <!-- Tools -->
-      <section id="tools" aria-labelledby="tools-heading">
+      <section id="tools">
         <h2 id="tools-heading">Essential Tools</h2>
         <div class="tools-grid">
           <a class="tool-link-card" href="#tools"><h3 class="tool-name">Nmap</h3><p class="tool-purpose">Network port scanner</p></a>
@@ -173,7 +172,7 @@
         </div>
       </section>
       <!-- Tutorials -->
-      <section id="tutorials" aria-labelledby="tutorials-heading">
+      <section id="tutorials">
         <h2 id="tutorials-heading">Methodology Steps</h2>
         <ol class="tutorial-steps">
           <li class="tutorial-step"><strong>Reconnaissance</strong><span>Gather public targets and identify perimeter assets.</span></li>
@@ -184,7 +183,7 @@
         </ol>
       </section>
       <!-- Multimedia -->
-      <section id="multimedia" aria-labelledby="multimedia-heading">
+      <section id="multimedia">
         <h2 id="multimedia-heading">Multimedia Briefings</h2>
         <div class="media-container">
           <div class="media-block">
@@ -209,8 +208,8 @@
       </section>
     </main>
     <!-- Sidebar -->
-    <aside aria-label="Quick Updates and Pathways">
-      <section class="widget" aria-labelledby="announcements-heading">
+    <aside>
+      <section class="widget">
         <h3 id="announcements-heading">Announcements</h3>
         <ul class="announcement-list">
           <li class="announcement-item"><span class="announcement-meta">10 Oct 2025</span>New beginner Web CTF challenges released.</li>
@@ -218,7 +217,7 @@
           <li class="announcement-item"><span class="announcement-meta">28 Sep 2025</span>Scheduled maintenance completed successfully.</li>
         </ul>
       </section>
-      <section class="widget" aria-labelledby="path-heading">
+      <section class="widget">
         <h3 id="path-heading">Learning Path</h3>
         <ul class="path-list">
           <li class="path-item">Fundamentals</li>
@@ -228,7 +227,7 @@
           <li class="path-item">Exploit Development</li>
         </ul>
       </section>
-      <section class="widget" aria-labelledby="quicklinks-heading">
+      <section class="widget">
         <h3 id="quicklinks-heading">Quick Links</h3>
         <ul class="quicklink-list">
           <li><a href="#resources">Starter Documentation</a></li>
