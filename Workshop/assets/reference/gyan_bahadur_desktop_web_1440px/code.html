@@ -1,0 +1,1047 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gyan Bahadur - Beginner-friendly offensive security platform offering CTF challenges and curated resources.">
+  <title>Gyan Bahadur - Offensive Security Learning</title>
+  <style>
+    /* CSS Variables & Tokens */
+    :root {
+      --bg-color: #1f1f1f;
+      --surface-color: #2b2b2b;
+      --surface-hover: #363636;
+      --accent-color: #b3261e;
+      --accent-hover: #d32f2f;
+      --text-main: #e6e6e6;
+      --text-muted: #b0b0b0;
+      --border-color: #3d3d3d;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --space-xs: 8px;
+      --space-sm: 16px;
+      --space-md: 24px;
+      --space-lg: 32px;
+      --space-xl: 48px;
+      --radius: 4px;
+      --transition-speed: 0.2s;
+    }
+
+    /* Reset & Base Setup */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, .mono-heading {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    h1 { font-size: 2.25rem; margin-bottom: var(--space-xs); }
+    h2 { font-size: 1.5rem; margin-bottom: var(--space-sm); border-left: 3px solid var(--accent-color); padding-left: 12px; }
+    h3 { font-size: 1.15rem; margin-bottom: var(--space-xs); }
+
+    p {
+      color: var(--text-muted);
+      margin-bottom: var(--space-sm);
+      max-width: 70ch;
+    }
+
+    a {
+      color: var(--text-main);
+      text-decoration: none;
+      transition: color var(--transition-speed), border-color var(--transition-speed);
+    }
+
+    a:hover, a:focus-visible {
+      color: var(--accent-color);
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent-color);
+      outline-offset: 3px;
+    }
+
+    /* Accessibility */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 16px;
+      background: var(--accent-color);
+      color: #fff;
+      padding: 8px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      z-index: 1000;
+      border-radius: var(--radius);
+      transition: top 0.2s;
+    }
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    /* Layout Shell */
+    .site-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-md);
+    }
+
+    /* Header */
+    header {
+      background-color: #171717;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .brand img {
+      height: 40px;
+      width: auto;
+      max-width: 220px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-tagline {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      border-left: 1px solid var(--border-color);
+      padding-left: var(--space-sm);
+      white-space: nowrap;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      padding: 6px 12px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      color: var(--text-muted);
+    }
+
+    nav a.current, nav a[aria-current="page"] {
+      color: #ffffff;
+      background-color: var(--surface-color);
+      border-color: var(--accent-color);
+    }
+
+    nav a:hover {
+      color: #ffffff;
+      border-color: var(--border-color);
+    }
+
+    /* Main Container with Sidebar (CSS Grid) */
+    .page-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: var(--space-lg);
+      padding-top: var(--space-xl);
+      padding-bottom: var(--space-xl);
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    /* Section Spacing */
+    section {
+      margin-bottom: var(--space-xl);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    /* Reusable Button */
+    .btn-primary {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: var(--accent-color);
+      border: 1px solid var(--accent-color);
+      padding: 10px 20px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--transition-speed), border-color var(--transition-speed);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    /* Badge & Tag */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border: 1px solid var(--border-color);
+      border-radius: 2px;
+      color: var(--text-muted);
+      margin-bottom: var(--space-xs);
+    }
+
+    .tag-beginner { border-color: #2e7d32; color: #81c784; }
+    .tag-intermediate { border-color: #f57f17; color: #ffb74d; }
+    .tag-advanced { border-color: var(--accent-color); color: #ef9a9a; }
+
+    /* Home Hero */
+    .hero-banner {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-color);
+      margin: var(--space-sm) 0;
+      display: block;
+      background-color: #171717;
+    }
+
+    .safety-note {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--accent-color);
+      margin-top: var(--space-xs);
+      margin-bottom: 0;
+    }
+
+    /* Resources Grid (Repeatable Cards) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color var(--transition-speed);
+    }
+
+    .card:hover {
+      border-color: var(--accent-color);
+    }
+
+    .card-thumb {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      background-color: #171717;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .card-link {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--accent-color);
+      margin-top: var(--space-xs);
+      display: inline-block;
+      font-weight: 600;
+    }
+
+    /* Challenges Grid */
+    .challenges-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .challenge-box {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .challenge-box.span-two {
+      grid-column: span 2;
+      border-left: 2px solid var(--accent-color);
+    }
+
+    .challenge-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: var(--space-xs);
+    }
+
+    .challenge-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px;
+      background-color: #222222;
+      border: 1px solid var(--border-color);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+    }
+
+    .challenge-points {
+      color: var(--accent-color);
+      font-weight: 700;
+    }
+
+    /* Tools Section */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .tool-link-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: var(--space-sm);
+      display: block;
+      transition: border-color var(--transition-speed);
+    }
+
+    .tool-link-card:hover {
+      border-color: var(--accent-color);
+    }
+
+    .tool-name {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .tool-purpose {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Tutorials Numbered List */
+    .tutorial-steps {
+      list-style: none;
+      counter-reset: step-counter;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .tutorial-step {
+      counter-increment: step-counter;
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+    }
+
+    .tutorial-step::before {
+      content: "0" counter(step-counter);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-color);
+      font-size: 0.875rem;
+    }
+
+    .tutorial-step strong {
+      font-family: var(--font-mono);
+      color: var(--text-main);
+      min-width: 170px;
+    }
+
+    /* Multimedia Section */
+    .media-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: var(--space-md);
+    }
+
+    .media-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    video {
+      width: 100%;
+      height: 180px;
+      background-color: #171717;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      object-fit: cover;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: var(--space-xs);
+    }
+
+    figure {
+      margin: 0;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 8px;
+      background-color: #222222;
+    }
+
+    figure img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      display: block;
+      border-radius: 2px;
+    }
+
+    figcaption {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Sidebar (Aside) */
+    aside {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .widget {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: var(--space-sm);
+    }
+
+    .widget h3 {
+      font-size: 0.9375rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 6px;
+      margin-bottom: var(--space-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .announcement-list, .path-list, .quicklink-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .announcement-item {
+      font-size: 0.8125rem;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .announcement-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .announcement-meta {
+      font-family: var(--font-mono);
+      color: var(--accent-color);
+      font-size: 0.75rem;
+      margin-bottom: 2px;
+    }
+
+    .path-item {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+    }
+
+    .path-item::before {
+      content: "→";
+      color: var(--accent-color);
+    }
+
+    .quicklink-list a {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      display: inline-block;
+      color: var(--text-muted);
+    }
+
+    .quicklink-list a:hover {
+      color: var(--accent-color);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #171717;
+      border-top: 1px solid var(--border-color);
+      padding: var(--space-lg) 0;
+      margin-top: var(--space-xl);
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 200px 1fr 1fr 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .footer-brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .footer-col h4 {
+      font-size: 0.875rem;
+      margin-bottom: var(--space-xs);
+      color: var(--text-main);
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-col a {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .footer-col a:hover {
+      color: var(--accent-color);
+    }
+
+    .copyright-row {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--border-color);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Media Queries */
+    @media (max-width: 1023px) {
+      .page-layout {
+        grid-template-columns: 1fr;
+      }
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .challenges-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .challenge-box.span-two {
+        grid-column: span 1;
+      }
+      .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-inner {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .brand-tagline {
+        display: none;
+      }
+      nav ul {
+        flex-direction: column;
+        width: 100%;
+        gap: 4px;
+      }
+      nav a {
+        display: block;
+        min-height: 44px;
+        line-height: 32px;
+      }
+      .cards-grid, .challenges-grid, .tools-grid, .media-container {
+        grid-template-columns: 1fr;
+      }
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header -->
+  <header>
+    <div class="site-wrapper header-inner">
+      <div class="brand">
+        <!-- Logo with white KASTRA text on dark background -->
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVEdU3kiT3Dp9SPRABMLnckMgmKAUXfT79tKmeRrNBMgggt8b-aXic3XSn0gUQphmjMYueqcrm0JmRHaB_MVjiv2UfEMr0YNjZFmhXPyBFkC9eVUHQN_XHrrLxlsbgI4HsvBR0GYpFgog9jhktuUxM2M3Acz-gkfudazGvRRZBnDEHFcTpN_zcU6Jh0-r7Mhwg_YPmfg6iHfpbsMCO1Mvx3m8CFPwU7OT6B-huXkdibS9Pv6Ipmyox7A" alt="Kastra Offensive Defense Logo" width="180" height="40">
+        <span class="brand-tagline">Gyan Bahadur Learning Platform</span>
+      </div>
+      <nav aria-label="Main Navigation">
+        <ul>
+          <li><a href="#home" class="current" aria-current="page">Home</a></li>
+          <li><a href="#resources">Resources</a></li>
+          <li><a href="#challenges">Challenges</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#tutorials">Tutorials</a></li>
+          <li><a href="#multimedia">Multimedia</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Layout with Sidebar -->
+  <div class="site-wrapper page-layout">
+    <main id="main-content">
+      <!-- 1. Home Section -->
+      <section id="home" aria-labelledby="home-heading">
+        <article class="hero-banner">
+          <h1 id="home-heading">Offensive Security Fundamentals</h1>
+          <p>Learn ethical exploitation techniques through structured beginner guides and modular CTF challenges.</p>
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuARREB0pmCgyVwwuN9Uqqv3NYDdpA5WcEoKcWXaL-kBbivzhjAiipRc98O6oDikZp7ajTX43n0mcEZPpbP4cL-S9y2ZyZ9fBaZNqPr5tDhgpOfZGeh6lXw-knQBy16CeYnWPkxSHzo17BAwapWWkFhj1fVX1zljDB9cKGC1R9F3fjEbA3kAwpmVy2Sc5iBwJdolyAqmYYUtg8W_0n4kpkoDD_ocSnqx3M6t7pDWTTQh" alt="Person typing offensive security code on a laptop in a dim dark room" class="hero-img" width="800" height="300" loading="eager" style="width: 100%; height: 260px; object-fit: cover; border: 1px solid rgb(51, 51, 51); margin-bottom: 24px;">
+          <a href="#challenges" class="btn-primary">Explore Challenges</a>
+          <p class="safety-note">Practice only on systems you have permission to test.</p>
+        </article>
+      </section>
+
+      <!-- 2. Resources Section -->
+      <section id="resources" aria-labelledby="resources-heading">
+        <h2 id="resources-heading">Curated Resources</h2>
+        <div class="cards-grid">
+          <!-- Card 1 -->
+          <article class="card"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlqffndyp2rCxTl3__4CgWwmzJzMa_W95LETGBsKcwPRwPDQ0y0Hn3b15mzUomPz-WU0B8u7FwgT1TDsVpfxNoYeNc7CUUlq3PQiFHYl8NbdJE9cl9FMvPHrWKMjfEyHs-TapJCN5I02e4Rc9jZ527bUEzTytjRyH07M7xwOwSARdYUhuNC6rZciaZl9yAIey9u419c3ZhYuuWY7H1hRaRPGMVm1Qp0mk5RkkZzwKy" alt="Network patch panel and connected ethernet cables" loading="lazy" width="380" height="160" style="width: 100%; height: 140px; object-fit: cover; border-bottom: 1px solid rgb(56, 56, 56); margin-bottom: 16px;">
+            <div>
+              <span class="tag tag-beginner">Beginner</span>
+              <h3>Networking Basics</h3>
+              <p>Master TCP/IP subnetting, ports, and protocols.</p>
+            </div>
+            <a href="#resources" class="card-link">View Module →</a>
+          </article>
+          <!-- Card 2 -->
+          <article class="card"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOnC0b5asutelSwYkvsrTsPKCLFnWDYySd3s0SUeC22uqBGglyxDlprG1jGDHLhf7aoaMNCYOUJPo-Krm7Nw6-YE9tOW5iIdBO1idDrM-efGKguq-xJ7iYQ3jPTm6iToDRz-IZU0IyFAaIoZsuEie0G68akgEh36Wb2MfV8NYPfHUC7ggb_e1xWWZIFpPYRf4p31WNl52exZDtKO5puE7fbcRdcjONP1s6uSiO3gsC" alt="Linux terminal window running system monitoring commands on laptop" loading="lazy" width="380" height="160" style="width: 100%; height: 140px; object-fit: cover; border-bottom: 1px solid rgb(56, 56, 56); margin-bottom: 16px;">
+            <div>
+              <span class="tag tag-beginner">Beginner</span>
+              <h3>Linux Essentials</h3>
+              <p>Core terminal commands, permissions, and shell scripting.</p>
+            </div>
+            <a href="#resources" class="card-link">View Module →</a>
+          </article>
+          <!-- Card 3 -->
+          <article class="card"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVjOvzvrP6GJ4RNcnADGTj_lccNZvesWAiUJ51_9lloUqqN6sKhT8sqFG_lMP139Ico_aUoPncoTlhA4_UW9LWI6wSQYUzhFmWZ_5UaugIOZbQhXm-0LkiqVl107OGJMphZkyYqyEMKALet8C-ePiJM4CNBg92mfbz3uEIunCRiBkLTxbmCLrFmLB2_PiXe7G4FvjtTeeZVtxcJxFn51R0PUsXuBPxTrI3_lyI9ch4" alt="Web developer inspecting application source code on monitor" loading="lazy" width="380" height="160" style="width: 100%; height: 140px; object-fit: cover; border-bottom: 1px solid rgb(56, 56, 56); margin-bottom: 16px;">
+            <div>
+              <span class="tag tag-intermediate">Intermediate</span>
+              <h3>Web Security</h3>
+              <p>OWASP Top 10 vulnerabilities and manual testing.</p>
+            </div>
+            <a href="#resources" class="card-link">View Module →</a>
+          </article>
+          <!-- Card 4 -->
+          <article class="card"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdtcjhSOTBO1aOmimcZHJrVAEPkXpI90cShmrmn0CiqplwXWOC2KKSyOMBj6ubzs_1UrE-_yHCTvegDxO2cEyeOztyPHdfx7CB7L1r3RMe01sEeBtSo0Xdcx3aCP56dJ3MUB0zLaBh06LkiJyOldAzbSBXP1NH2UGTjGylkb0yD2nyz88l-XJ2i1DCW3KtlLcaGnsksMZKezNI2u2YdceTcxL5_gsiyHphP0WUZSWj" alt="Hexadecimal code and cryptographic hashing matrix on dark monitor" loading="lazy" width="380" height="160" style="width: 100%; height: 140px; object-fit: cover; border-bottom: 1px solid rgb(56, 56, 56); margin-bottom: 16px;">
+            <div>
+              <span class="tag tag-intermediate">Intermediate</span>
+              <h3>Cryptography</h3>
+              <p>Ciphers, hashing standards, and public-key algorithms.</p>
+            </div>
+            <a href="#resources" class="card-link">View Module →</a>
+          </article>
+          <!-- Card 5 -->
+          <article class="card"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuATKzgbUn3o0ZYsyDJygNPbZDrT2BVyr42SMNl9qhHSRZI2O-jb_V9_fyeZ2rBs1VnWh_-iuoJ6VWwuI8PeURbUZiuiF1y3e6I_oylUeWXjUnkgrLVYLaIZRQOeX-nW3mQmp_60eiRwoNvZPVgiH85GZ1frlO4uEtgjpFruFdAqkkhGvpfqAia3AIdPYnAcIMxzWWDAlS3AwDAtfn1IRKv6vW4Q5gGAo3YhQqtraOy6" alt="Disassembled assembly code and binary interface in debugger" loading="lazy" width="380" height="160" style="width: 100%; height: 140px; object-fit: cover; border-bottom: 1px solid rgb(56, 56, 56); margin-bottom: 16px;">
+            <div>
+              <span class="tag tag-advanced">Advanced</span>
+              <h3>Reverse Engineering</h3>
+              <p>Decompilation, assembly basics, and binary disassembly.</p>
+            </div>
+            <a href="#resources" class="card-link">View Module →</a>
+          </article>
+          <!-- Card 6 -->
+          <article class="card"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYzeeomx7CXbTlmyrlNgVmVrA5SOd5QkTLS1T0CkEf6e2yvLhwdVV3WOo9eRj10PUlRxkJjpRalo4-Mv9X29VpMpbqMQTpZgWaUbaj9jrEtYYfA9qMEOwl510nv563xiF1cF5BhcHFiv0n92uk-HDM96c3Qg_OCLfkBWeeiPpON1KiORbe9qJILZ5Y9YiV4WH5fZYgRExoY6yTT65u6LERfRAUkbMj5GTgIhAENoIG" alt="Heavy metal padlock on glowing backlit computer keyboard" loading="lazy" width="380" height="160" style="width: 100%; height: 140px; object-fit: cover; border-bottom: 1px solid rgb(56, 56, 56); margin-bottom: 16px;">
+            <div>
+              <span class="tag tag-advanced">Advanced</span>
+              <h3>Privilege Escalation</h3>
+              <p>Kernel exploits, sudo misconfigurations, and SUID vectors.</p>
+            </div>
+            <a href="#resources" class="card-link">View Module →</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Challenges Section -->
+      <section id="challenges" aria-labelledby="challenges-heading">
+        <h2 id="challenges-heading">CTF Categories</h2>
+        <div class="challenges-grid">
+          <!-- Box 1 (Span 2) -->
+          <article class="challenge-box span-two">
+            <span class="tag tag-beginner">Web Category</span>
+            <h3>Web Application Security</h3>
+            <p>Exploit injection points, authentication bypasses, and session flaws.</p>
+            <ul class="challenge-list">
+              <li class="challenge-item">
+                <span>SQLi Cookie Portal</span>
+                <span class="challenge-points">50 pts</span>
+              </li>
+              <li class="challenge-item">
+                <span>Reflected Script Token</span>
+                <span class="challenge-points">100 pts</span>
+              </li>
+              <li class="challenge-item">
+                <span>JWT Secret Tampering</span>
+                <span class="challenge-points">150 pts</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Box 2 -->
+          <article class="challenge-box">
+            <span class="tag tag-intermediate">Crypto</span>
+            <h3>Cryptography</h3>
+            <ul class="challenge-list">
+              <li class="challenge-item">
+                <span>Caesar Shift Matrix</span>
+                <span class="challenge-points">25 pts</span>
+              </li>
+              <li class="challenge-item">
+                <span>Weak RSA Exponent</span>
+                <span class="challenge-points">100 pts</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Box 3 -->
+          <article class="challenge-box">
+            <span class="tag tag-intermediate">Forensics</span>
+            <h3>Digital Forensics</h3>
+            <ul class="challenge-list">
+              <li class="challenge-item">
+                <span>PCAP Stream Analysis</span>
+                <span class="challenge-points">75 pts</span>
+              </li>
+              <li class="challenge-item">
+                <span>Memory Dump Carving</span>
+                <span class="challenge-points">120 pts</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Box 4 -->
+          <article class="challenge-box">
+            <span class="tag tag-advanced">Pwn</span>
+            <h3>Binary Exploitation</h3>
+            <ul class="challenge-list">
+              <li class="challenge-item">
+                <span>Stack Buffer Overflow</span>
+                <span class="challenge-points">200 pts</span>
+              </li>
+              <li class="challenge-item">
+                <span>Format String Bug</span>
+                <span class="challenge-points">250 pts</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Box 5 -->
+          <article class="challenge-box">
+            <span class="tag tag-advanced">Reversing</span>
+            <h3>Reverse Engineering</h3>
+            <ul class="challenge-list">
+              <li class="challenge-item">
+                <span>Bytecode Keygen Crack</span>
+                <span class="challenge-points">150 pts</span>
+              </li>
+              <li class="challenge-item">
+                <span>ELF License Check</span>
+                <span class="challenge-points">180 pts</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Box 6 -->
+          <article class="challenge-box">
+            <span class="tag tag-beginner">OSINT</span>
+            <h3>Open Intelligence</h3>
+            <ul class="challenge-list">
+              <li class="challenge-item">
+                <span>Geolocate Satellite Image</span>
+                <span class="challenge-points">50 pts</span>
+              </li>
+              <li class="challenge-item">
+                <span>WHOIS Archive Trail</span>
+                <span class="challenge-points">80 pts</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Tools Section -->
+      <section id="tools" aria-labelledby="tools-heading">
+        <h2 id="tools-heading">Essential Tools</h2>
+        <div class="tools-grid">
+          <a href="#tools" class="tool-link-card">
+            <div class="tool-name">Nmap</div>
+            <p class="tool-purpose">Network port scanner</p>
+          </a>
+          <a href="#tools" class="tool-link-card">
+            <div class="tool-name">Burp Suite</div>
+            <p class="tool-purpose">Web vulnerability interceptor</p>
+          </a>
+          <a href="#tools" class="tool-link-card">
+            <div class="tool-name">Metasploit</div>
+            <p class="tool-purpose">Penetration testing framework</p>
+          </a>
+          <a href="#tools" class="tool-link-card">
+            <div class="tool-name">Gobuster</div>
+            <p class="tool-purpose">URI directory brute-forcer</p>
+          </a>
+          <a href="#tools" class="tool-link-card">
+            <div class="tool-name">SQLmap</div>
+            <p class="tool-purpose">Automated SQL injection</p>
+          </a>
+          <a href="#tools" class="tool-link-card">
+            <div class="tool-name">Wireshark</div>
+            <p class="tool-purpose">Packet capture analyzer</p>
+          </a>
+          <a href="#tools" class="tool-link-card">
+            <div class="tool-name">Hashcat</div>
+            <p class="tool-purpose">Password hash cracker</p>
+          </a>
+          <a href="#tools" class="tool-link-card">
+            <div class="tool-name">Ghidra</div>
+            <p class="tool-purpose">Software reverse engineering</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- 5. Tutorials Section -->
+      <section id="tutorials" aria-labelledby="tutorials-heading">
+        <h2 id="tutorials-heading">Methodology Steps</h2>
+        <ol class="tutorial-steps">
+          <li class="tutorial-step">
+            <strong>Reconnaissance</strong>
+            <span>Gather public targets and identify perimeter assets.</span>
+          </li>
+          <li class="tutorial-step">
+            <strong>Enumeration</strong>
+            <span>Probe active services for unpatched security vulnerabilities.</span>
+          </li>
+          <li class="tutorial-step">
+            <strong>Initial Foothold</strong>
+            <span>Execute valid payloads to gain target access.</span>
+          </li>
+          <li class="tutorial-step">
+            <strong>Privilege Escalation</strong>
+            <span>Elevate standard permissions to system administrator.</span>
+          </li>
+          <li class="tutorial-step">
+            <strong>Audit Reporting</strong>
+            <span>Document findings, proof-of-concept steps, and remediation advice.</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 6. Multimedia Section -->
+      <section id="multimedia" aria-labelledby="multimedia-heading">
+        <h2 id="multimedia-heading">Multimedia Briefings</h2>
+        <div class="media-container">
+          <div class="media-block">
+            <h3>Protocol Walkthrough</h3>
+            <video controls="" preload="none" poster="https://lh3.googleusercontent.com/aida-public/AB6AXuBzwmDTOUIHSprT-aC_uml1_RuXNv4XlI2Oi1b51u8e-jJrlxCTbPPGEdjUb3SaQntbQ5hpcanw3pSBHmPsZ0r91BGlf25ZhKskcZIG3eCrsjbqdkBTxnHkObbCMj3NkyNSgyQZgHVg68GTnexAAvC5HaipamMMQ75LzlzUKwR5R91jOD5AXKwxBhDVAg-FcTmx3XbQWy_oaP8zQ1zR3MbVq_pk36TURJfzrFUmL95I">
+              <source src="video/walkthrough.mp4" type="video/mp4">
+              Your browser does not support HTML5 video.
+            </video>
+            <h3 style="margin-top: 16px;">Audio Briefing</h3>
+            <audio controls="" preload="none">
+              <source src="audio/security-podcast.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+          <div class="media-block">
+            <figure>
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe6uNs6p4k2zGjn_0txODAVliDIKQ6pPCx5YrDhJJazFkOShmUKzRgXGBvUbxgAEYNlPv74bXk_KwIqsNTlNgUhDsSh3Is9kv54G1c-T0dKZ1NKddamc_PEEJMK3E8g0r8yZXeX57AtkFvXTD2zMWtNiwngAyyWHPQ5tEB7w9NccIrkaSTnHiajsMnkmO9MYHLJyk28M5x_8fmzO0jJVIFJX_LAHaghBMLk2jA2UVI" alt="Datacenter server rack with glowing LED activity lights and organized network ethernet patch cables" width="400" height="225" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; border: 1px solid rgb(56, 56, 56);">
+              <figcaption>Fig 1. Isolated network segmentation audit schematic.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sidebar / Aside -->
+    <aside aria-label="Quick Updates and Pathways">
+      <!-- Announcements -->
+      <section class="widget" aria-labelledby="announcements-heading">
+        <h3 id="announcements-heading">Announcements</h3>
+        <ul class="announcement-list">
+          <li class="announcement-item">
+            <div class="announcement-meta">10 Oct 2025</div>
+            New beginner Web CTF challenges released.
+          </li>
+          <li class="announcement-item">
+            <div class="announcement-meta">02 Oct 2025</div>
+            Network scanner module updated for students.
+          </li>
+          <li class="announcement-item">
+            <div class="announcement-meta">28 Sep 2025</div>
+            Scheduled maintenance completed successfully.
+          </li>
+        </ul>
+      </section>
+
+      <!-- Learning Path -->
+      <section class="widget" aria-labelledby="path-heading">
+        <h3 id="path-heading">Learning Path</h3>
+        <ul class="path-list">
+          <li class="path-item">Fundamentals</li>
+          <li class="path-item">Web Security</li>
+          <li class="path-item">Network Defense</li>
+          <li class="path-item">Active Directory</li>
+          <li class="path-item">Exploit Development</li>
+        </ul>
+      </section>
+
+      <!-- Quick Links -->
+      <section class="widget" aria-labelledby="quicklinks-heading">
+        <h3 id="quicklinks-heading">Quick Links</h3>
+        <ul class="quicklink-list">
+          <li><a href="#resources">Starter Documentation</a></li>
+          <li><a href="#challenges">Flag Submission Rulebook</a></li>
+          <li><a href="#tools">Tool Installation Script</a></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="site-wrapper footer-inner">
+      <div class="footer-brand">
+        <!-- Shield-only icon in footer -->
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkUq-rRXsVHHNt5phvs1ZCO8Wu7sYxPfAqz8DXRpJnhUE4tM5-1NVQjycBmDqrkwIsmQHU8C4Volf5QR9En21erYZ0eanEJW7S3Um_NqWKeDaj5kzJdUqaXy-I9rKj5LeXDdnyEgjqDL_O0koenmfbQaAoOl6daoIxAKFnR7DvfAqr8R7YcR_8tsq2RRzNz6KeiWdD7J20tkJTh2mNbvEByi5gRBPVEnJhQc0De5OJlDZQlLfCXJxDag" alt="Gyan Bahadur Shield Icon" width="48" height="48" loading="lazy">
+        <p style="font-size: 0.8125rem; margin: 0;">Offensive security learning platform for students.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Sections</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#resources">Resources</a></li>
+          <li><a href="#challenges">Challenges</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Modules</h4>
+        <ul>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#tutorials">Tutorials</a></li>
+          <li><a href="#multimedia">Multimedia</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Ethics Policy</a></li>
+          <li><a href="#">Academic Use</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-wrapper copyright-row">
+      © 2025 Gyan Bahadur. Built with pure semantic HTML and CSS.
+    </div>
+  </footer>
+
+
+
+
+</body></html>

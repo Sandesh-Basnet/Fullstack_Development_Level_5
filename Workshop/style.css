@@ -1,0 +1,160 @@
+/* Variables */
+:root {
+  --bg-color: #1f1f1f;
+  --surface-color: #2b2b2b;
+  --surface-dark: #171717;
+  --surface-nested: #222222;
+  --accent-color: #b3261e;
+  --text-main: #e6e6e6;
+  --border-color: #3d3d3d;
+  --radius: 4px;
+}
+
+/* Reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Base */
+body { background: var(--bg-color); color: var(--text-main); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.6; }
+h1, h2, h3, .footer-col h4 { line-height: 1.3; }
+h1 { font-size: 2.25rem; margin-bottom: 8px; }
+h2 { border-left: 3px solid var(--accent-color); font-size: 1.5rem; margin-bottom: 16px; padding-left: 12px; }
+h3 { font-size: 1.15rem; margin-bottom: 8px; }
+p { margin-bottom: 16px; max-width: 70ch; }
+a { color: var(--text-main); text-decoration: none; }
+a:hover { color: var(--accent-color); }
+p, .brand-tagline, .copyright-row, .footer-col a, .path-item, .quicklink-list a, .tag, figcaption { color: #b0b0b0; }
+.announcement-meta, .card-link, .challenge-points, .path-item::before, .safety-note, .tutorial-step::before { color: var(--accent-color); }
+a:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
+img { height: auto; max-width: 100%; object-fit: cover; }
+
+/* Shared type */
+h1, h2, h3, .footer-col h4, .skip-link, .brand-tagline, nav a, .safety-note, .btn-primary, .card-link, .tag, .challenge-item, .tutorial-step::before, .tutorial-step strong, figcaption, .announcement-meta, .path-item, .quicklink-list a, .copyright-row { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+.announcement-meta, .copyright-row, figcaption, .tag { font-size: 0.75rem; }
+.announcement-item, .brand-tagline, .card-link, .challenge-item, .footer-brand p, .footer-col a, .footer-col h4, .path-item, .quicklink-list a, .safety-note, .skip-link, .tool-purpose, .tutorial-step::before { font-size: 0.8125rem; }
+.btn-primary, .tutorial-step, .widget h3 { font-size: 0.9375rem; }
+
+/* Shared lists */
+ul, ol { display: flex; flex-direction: column; gap: 8px; list-style: none; }
+.challenge-list { gap: 6px; margin-top: 8px; }
+.announcement-list, .path-list, .quicklink-list { gap: 10px; }
+.footer-col ul { gap: 6px; }
+.tutorial-steps { counter-reset: step; }
+
+/* Shared transitions */
+.btn-primary, .hero-banner, .card, .challenge-box, .tool-link-card, .widget { transition: background-color 0.2s, border-color 0.2s; }
+
+/* Header and navigation */
+.skip-link { background: var(--accent-color); border-radius: var(--radius); color: #ffffff; left: 16px; padding: 8px 16px; position: absolute; top: -40px; z-index: 1000; }
+.skip-link:focus { top: 16px; }
+.site-wrapper { margin: 0 auto; max-width: 1440px; padding: 0 32px; width: 100%; }
+header { background: var(--surface-dark); border-bottom: 1px solid var(--border-color); height: 72px; position: sticky; top: 0; z-index: 10; }
+.header-inner { align-items: center; display: flex; gap: 24px; height: 100%; justify-content: space-between; }
+.brand { align-items: center; display: flex; gap: 16px; }
+.brand img { height: 36px; object-fit: contain; width: auto; }
+.brand-tagline { border-left: 1px solid var(--border-color); padding-left: 16px; white-space: nowrap; }
+nav ul { align-items: center; flex-direction: row; }
+nav a { align-items: center; border: 1px solid transparent; border-radius: var(--radius); display: flex; font-size: 0.875rem; min-height: 44px; padding: 12px 16px; white-space: nowrap; }
+nav a[aria-current] { background: var(--surface-color); border-color: var(--accent-color); }
+nav a:hover { background: #363636; color: var(--text-main); }
+
+/* Main layout and shared panels */
+.page-layout { display: grid; gap: 32px; grid-template-columns: 1fr 300px; padding: 48px 0; }
+main { min-width: 0; }
+section { border-bottom: 1px solid var(--border-color); margin-bottom: 48px; padding-bottom: 32px; }
+section:last-of-type { border-bottom: 0; margin-bottom: 0; }
+.hero-banner, .card, .challenge-box, .tool-link-card, .widget { background: var(--surface-color); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 16px; }
+.card, .challenge-box, .tool-link-card { display: flex; flex-direction: column; gap: 8px; }
+
+/* Home */
+.hero-banner { margin-bottom: 16px; }
+.hero-img { border: 1px solid var(--border-color); border-radius: var(--radius); display: block; height: 260px; margin: 16px 0; width: 100%; }
+.safety-note { margin-bottom: 0; }
+.btn-primary { background: var(--accent-color); border: 1px solid var(--accent-color); border-radius: var(--radius); color: #ffffff; display: inline-block; font-weight: 600; padding: 10px 20px; }
+.btn-primary:hover { background: #d32f2f; border-color: #d32f2f; }
+
+/* Resources */
+.cards-grid, .challenges-grid, .tools-grid { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+.card { justify-content: space-between; }
+.card:hover, .challenge-box:hover, .tool-link-card:hover { border-color: var(--accent-color); }
+.card-thumb { border: 1px solid var(--border-color); border-radius: var(--radius); height: 140px; margin-bottom: 8px; width: 100%; }
+.card-link { font-weight: 600; margin-top: 8px; }
+.tag { border: 1px solid var(--border-color); border-radius: 2px; display: inline-block; margin-bottom: 8px; padding: 2px 8px; text-transform: uppercase; }
+.tag-beginner { border-color: #2e7d32; color: #81c784; }
+.tag-intermediate { border-color: #f57f17; color: #ffb74d; }
+.tag-advanced { border-color: var(--accent-color); color: #ef9a9a; }
+
+/* Challenges */
+.span-two { border-left: 2px solid var(--accent-color); grid-column: span 2; }
+.challenge-item { align-items: center; background: var(--surface-nested); border: 1px solid var(--border-color); border-radius: 2px; display: flex; justify-content: space-between; padding: 6px 8px; }
+.challenge-points { font-weight: 700; }
+
+/* Tools */
+.tools-grid { grid-template-columns: repeat(4, 1fr); }
+.tool-name { color: var(--text-main); font-size: 16px; margin-bottom: 4px; }
+.tool-purpose, .footer-brand p { margin-bottom: 0; }
+
+/* Tutorials */
+.tutorial-step { align-items: baseline; background: var(--surface-color); border: 1px solid var(--border-color); border-radius: var(--radius); counter-increment: step; display: flex; gap: 16px; padding: 12px 16px; }
+.tutorial-step::before { content: "0" counter(step); font-weight: 700; }
+.tutorial-step strong { min-width: 170px; }
+
+/* Multimedia */
+.media-container { background: var(--surface-color); border: 1px solid var(--border-color); border-radius: var(--radius); display: grid; gap: 24px; grid-template-columns: 1fr 1fr; padding: 24px; }
+.media-block, .footer-brand { display: flex; flex-direction: column; gap: 8px; }
+video { background: var(--surface-dark); border: 1px solid var(--border-color); border-radius: var(--radius); height: 180px; object-fit: cover; width: 100%; }
+audio { margin-top: 8px; width: 100%; }
+figure { background: var(--surface-nested); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 8px; }
+.figure-img { border-radius: 2px; display: block; height: 180px; width: 100%; }
+figcaption { margin-top: 6px; }
+
+/* Sidebar */
+aside { display: flex; flex-direction: column; gap: 24px; }
+.widget h3 { border-bottom: 1px solid var(--border-color); letter-spacing: 0.05em; padding-bottom: 6px; text-transform: uppercase; }
+.announcement-item { border-bottom: 1px dashed var(--border-color); padding-bottom: 8px; }
+.announcement-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.announcement-meta { display: block; margin-bottom: 4px; }
+.path-item { align-items: center; display: flex; gap: 8px; }
+.path-item::before { content: "→"; }
+
+/* Footer */
+footer { background: var(--surface-dark); border-top: 1px solid var(--border-color); margin-top: 48px; padding: 32px 0; }
+.footer-inner { align-items: start; display: grid; gap: 32px; grid-template-columns: 200px repeat(3, 1fr); }
+.footer-brand img { height: 48px; object-fit: contain; width: 48px; }
+.footer-col h4 { margin-bottom: 8px; }
+.copyright-row { border-top: 1px solid var(--border-color); margin-top: 32px; padding-top: 16px; text-align: center; }
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .site-wrapper { padding: 0 24px; }
+  nav a { padding: 12px; }
+  .page-layout { grid-template-columns: 1fr; }
+  .cards-grid, .challenges-grid, .tools-grid { grid-template-columns: repeat(2, 1fr); }
+  .span-two { grid-column: span 1; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+
+/* Mobile */
+@media (max-width: 599px) {
+  .site-wrapper { padding: 0 16px; }
+  header { height: auto; }
+  .header-inner { align-items: flex-start; flex-direction: column; gap: 8px; padding: 16px; }
+  .skip-link { align-items: center; display: flex; min-height: 44px; }
+  .brand-tagline { display: none; }
+  nav ul { flex-wrap: wrap; }
+  nav a { background: var(--surface-nested); border-color: var(--border-color); justify-content: center; }
+  .page-layout { padding: 16px 0; }
+  section { margin-bottom: 24px; padding-bottom: 24px; }
+  .cards-grid, .challenges-grid, .media-container, .tools-grid { grid-template-columns: 1fr; }
+  .hero-img { height: 200px; margin: 8px 0 16px; }
+  video, .figure-img { height: 160px; }
+  .btn-primary { align-items: center; display: flex; justify-content: center; min-height: 44px; width: 100%; }
+  .card-link, .footer-col a, .quicklink-list a { align-items: center; display: inline-flex; min-height: 44px; }
+  .tool-link-card { min-height: 44px; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .footer-brand { align-items: center; flex-direction: row; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary, .hero-banner, .card, .challenge-box, .tool-link-card, .widget { transition: none; }
+}

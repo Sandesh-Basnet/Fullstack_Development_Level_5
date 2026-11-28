@@ -1,0 +1,937 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gyan Bahadur - Mobile version of beginner-friendly offensive security platform.">
+  <title>Gyan Bahadur - Mobile Web (390px)</title>
+  <style>
+    :root {
+      --bg-color: #1f1f1f;
+      --surface-color: #2b2b2b;
+      --surface-hover: #363636;
+      --accent-color: #b3261e;
+      --accent-hover: #d32f2f;
+      --text-main: #e6e6e6;
+      --text-muted: #b0b0b0;
+      --border-color: #3d3d3d;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --space-xs: 8px;
+      --space-sm: 16px;
+      --space-md: 20px;
+      --space-lg: 28px;
+      --radius: 4px;
+      --transition-speed: 0.2s;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      border-left: 1px solid #141414;
+      border-right: 1px solid #141414;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    h1 { font-size: 1.6rem; margin-bottom: var(--space-xs); }
+    h2 { font-size: 1.25rem; margin-bottom: var(--space-sm); border-left: 3px solid var(--accent-color); padding-left: 10px; }
+    h3 { font-size: 1.05rem; margin-bottom: var(--space-xs); }
+
+    p {
+      color: var(--text-muted);
+      margin-bottom: var(--space-sm);
+    }
+
+    a {
+      color: var(--text-main);
+      text-decoration: none;
+      transition: color var(--transition-speed);
+    }
+
+    a:hover, a:focus-visible {
+      color: var(--accent-color);
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent-color);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 8px;
+      background: var(--accent-color);
+      color: #fff;
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      z-index: 1000;
+      border-radius: var(--radius);
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 8px; }
+
+    .site-wrapper {
+      padding: 0 var(--space-sm);
+    }
+
+    /* Mobile Header */
+    header {
+      background-color: #171717;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand img {
+      height: 32px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-tagline {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+    }
+
+    /* Mobile Navigation */
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      gap: 6px;
+    }
+
+    nav li {
+      flex: 1 1 calc(33.333% - 6px);
+      min-width: 90px;
+    }
+
+    nav a {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 8px 4px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      background-color: #222222;
+      text-align: center;
+    }
+
+    nav a.current {
+      color: #ffffff;
+      background-color: var(--surface-color);
+      border-color: var(--accent-color);
+    }
+
+    /* Layout */
+    .page-layout {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+    }
+
+    section {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: var(--accent-color);
+      border: 1px solid var(--accent-color);
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius);
+      text-align: center;
+      width: 100%;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border: 1px solid var(--border-color);
+      border-radius: 2px;
+      color: var(--text-muted);
+      margin-bottom: var(--space-xs);
+    }
+
+    .tag-beginner { border-color: #2e7d32; color: #81c784; }
+    .tag-intermediate { border-color: #f57f17; color: #ffb74d; }
+    .tag-advanced { border-color: var(--accent-color); color: #ef9a9a; }
+
+    /* Home Hero */
+    .hero-banner {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: var(--space-sm);
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-color);
+      margin: var(--space-xs) 0 var(--space-sm) 0;
+      display: block;
+    }
+
+    .safety-note {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-color);
+      margin-top: var(--space-xs);
+      margin-bottom: 0;
+      text-align: center;
+    }
+
+    /* Resources Single Column */
+    .cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-thumb {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-color);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .card-link {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--accent-color);
+      margin-top: var(--space-xs);
+      display: inline-block;
+      font-weight: 600;
+      min-height: 44px;
+      line-height: 44px;
+    }
+
+    /* Challenges Single Column */
+    .challenges-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .challenge-box {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: var(--space-sm);
+    }
+
+    .challenge-box.span-two {
+      border-left: 3px solid var(--accent-color);
+    }
+
+    .challenge-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: var(--space-xs);
+    }
+
+    .challenge-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      background-color: #222222;
+      border: 1px solid var(--border-color);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .challenge-points {
+      color: var(--accent-color);
+      font-weight: 700;
+    }
+
+    /* Tools 2 Columns */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xs);
+    }
+
+    .tool-link-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 10px;
+      display: block;
+      min-height: 44px;
+    }
+
+    .tool-name {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .tool-purpose {
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Tutorials Steps */
+    .tutorial-steps {
+      list-style: none;
+      counter-reset: step-counter;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .tutorial-step {
+      counter-increment: step-counter;
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      font-size: 0.8125rem;
+    }
+
+    .tutorial-step-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .tutorial-step-header::before {
+      content: "0" counter(step-counter);
+      color: var(--accent-color);
+    }
+
+    /* Multimedia */
+    .media-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: var(--space-sm);
+    }
+
+    video {
+      width: 100%;
+      height: 160px;
+      background-color: #171717;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      object-fit: cover;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    figure {
+      margin: 0;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 6px;
+      background-color: #222222;
+    }
+
+    figure img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      display: block;
+      border-radius: 2px;
+    }
+
+    figcaption {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Sidebar below content on mobile */
+    aside {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 2px solid var(--border-color);
+    }
+
+    .widget {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: var(--space-sm);
+    }
+
+    .widget h3 {
+      font-size: 0.875rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 4px;
+      margin-bottom: var(--space-xs);
+      text-transform: uppercase;
+    }
+
+    .announcement-list, .path-list, .quicklink-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .announcement-item {
+      font-size: 0.75rem;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .announcement-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .announcement-meta {
+      font-family: var(--font-mono);
+      color: var(--accent-color);
+      font-size: 0.6875rem;
+      margin-bottom: 2px;
+    }
+
+    .path-item {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+
+    .path-item::before {
+      content: "→";
+      color: var(--accent-color);
+    }
+
+    .quicklink-list a {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      display: inline-block;
+      min-height: 44px;
+      line-height: 44px;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #171717;
+      border-top: 1px solid var(--border-color);
+      padding: var(--space-md) 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-brand img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .footer-links-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: var(--space-xs);
+    }
+
+    .footer-col h4 {
+      font-size: 0.75rem;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-col a {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .copyright-row {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: 1px solid var(--border-color);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header -->
+  <header>
+    <div class="site-wrapper header-inner">
+      <div class="brand">
+        <!-- Horizontal logo with white text on dark background -->
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVEdU3kiT3Dp9SPRABMLnckMgmKAUXfT79tKmeRrNBMgggt8b-aXic3XSn0gUQphmjMYueqcrm0JmRHaB_MVjiv2UfEMr0YNjZFmhXPyBFkC9eVUHQN_XHrrLxlsbgI4HsvBR0GYpFgog9jhktuUxM2M3Acz-gkfudazGvRRZBnDEHFcTpN_zcU6Jh0-r7Mhwg_YPmfg6iHfpbsMCO1Mvx3m8CFPwU7OT6B-huXkdibS9Pv6Ipmyox7A" alt="Kastra Offensive Defense Logo" width="140" height="32">
+        <span class="brand-tagline">Gyan Bahadur</span>
+      </div>
+      <nav aria-label="Main Navigation">
+        <ul>
+          <li><a href="#home" class="current" aria-current="page">Home</a></li>
+          <li><a href="#resources">Resources</a></li>
+          <li><a href="#challenges">Challenges</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#tutorials">Tutorials</a></li>
+          <li><a href="#multimedia">Media</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Content & Stacked Sidebar -->
+  <div class="site-wrapper page-layout">
+    <main id="main-content">
+      <!-- 1. Home Section -->
+      <section id="home" aria-labelledby="home-heading">
+        <article class="hero-banner">
+          <h1 id="home-heading">Offensive Security Fundamentals</h1>
+          <p>Learn ethical exploitation techniques through structured beginner guides and modular CTF challenges.</p>
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuARREB0pmCgyVwwuN9Uqqv3NYDdpA5WcEoKcWXaL-kBbivzhjAiipRc98O6oDikZp7ajTX43n0mcEZPpbP4cL-S9y2ZyZ9fBaZNqPr5tDhgpOfZGeh6lXw-knQBy16CeYnWPkxSHzo17BAwapWWkFhj1fVX1zljDB9cKGC1R9F3fjEbA3kAwpmVy2Sc5iBwJdolyAqmYYUtg8W_0n4kpkoDD_ocSnqx3M6t7pDWTTQh" alt="Person typing offensive security code on a laptop in a dim dark room" class="hero-img" width="350" height="200" style="width: 100%; height: 200px; object-fit: cover; border: 1px solid rgb(51, 51, 51); margin-bottom: 20px;">
+          <a href="#challenges" class="btn-primary">Explore Challenges</a>
+          <p class="safety-note">Practice only on systems you have permission to test.</p>
+        </article>
+      </section>
+
+      <!-- 2. Resources Section -->
+      <section id="resources" aria-labelledby="resources-heading">
+        <h2 id="resources-heading">Curated Resources</h2>
+        <div class="cards-grid">
+          <article class="card">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlqffndyp2rCxTl3__4CgWwmzJzMa_W95LETGBsKcwPRwPDQ0y0Hn3b15mzUomPz-WU0B8u7FwgT1TDsVpfxNoYeNc7CUUlq3PQiFHYl8NbdJE9cl9FMvPHrWKMjfEyHs-TapJCN5I02e4Rc9jZ527bUEzTytjRyH07M7xwOwSARdYUhuNC6rZciaZl9yAIey9u419c3ZhYuuWY7H1hRaRPGMVm1Qp0mk5RkkZzwKy" alt="Network patch panel and connected ethernet cables" class="card-thumb" width="350" height="150" loading="lazy" style="width: 100%; height: 140px; object-fit: cover; border-bottom: 1px solid rgb(56, 56, 56); margin-bottom: 14px;">
+            <span class="tag tag-beginner">Beginner</span>
+            <h3>Networking Basics</h3>
+            <p>Master TCP/IP subnetting, ports, and protocols.</p>
+            <a href="#resources" class="card-link">View Module →</a>
+          </article>
+          <article class="card">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOnC0b5asutelSwYkvsrTsPKCLFnWDYySd3s0SUeC22uqBGglyxDlprG1jGDHLhf7aoaMNCYOUJPo-Krm7Nw6-YE9tOW5iIdBO1idDrM-efGKguq-xJ7iYQ3jPTm6iToDRz-IZU0IyFAaIoZsuEie0G68akgEh36Wb2MfV8NYPfHUC7ggb_e1xWWZIFpPYRf4p31WNl52exZDtKO5puE7fbcRdcjONP1s6uSiO3gsC" alt="Linux terminal window running system monitoring commands on laptop" class="card-thumb" width="350" height="150" loading="lazy" style="width: 100%; height: 140px; object-fit: cover; border-bottom: 1px solid rgb(56, 56, 56); margin-bottom: 14px;">
+            <span class="tag tag-beginner">Beginner</span>
+            <h3>Linux Essentials</h3>
+            <p>Core terminal commands, permissions, and shell scripting.</p>
+            <a href="#resources" class="card-link">View Module →</a>
+          </article>
+          <article class="card">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVjOvzvrP6GJ4RNcnADGTj_lccNZvesWAiUJ51_9lloUqqN6sKhT8sqFG_lMP139Ico_aUoPncoTlhA4_UW9LWI6wSQYUzhFmWZ_5UaugIOZbQhXm-0LkiqVl107OGJMphZkyYqyEMKALet8C-ePiJM4CNBg92mfbz3uEIunCRiBkLTxbmCLrFmLB2_PiXe7G4FvjtTeeZVtxcJxFn51R0PUsXuBPxTrI3_lyI9ch4" alt="Web developer inspecting application source code on monitor" class="card-thumb" width="350" height="150" loading="lazy" style="width: 100%; height: 140px; object-fit: cover; border-bottom: 1px solid rgb(56, 56, 56); margin-bottom: 14px;">
+            <span class="tag tag-intermediate">Intermediate</span>
+            <h3>Web Security</h3>
+            <p>OWASP Top 10 vulnerabilities and manual testing.</p>
+            <a href="#resources" class="card-link">View Module →</a>
+          </article>
+          <article class="card">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdtcjhSOTBO1aOmimcZHJrVAEPkXpI90cShmrmn0CiqplwXWOC2KKSyOMBj6ubzs_1UrE-_yHCTvegDxO2cEyeOztyPHdfx7CB7L1r3RMe01sEeBtSo0Xdcx3aCP56dJ3MUB0zLaBh06LkiJyOldAzbSBXP1NH2UGTjGylkb0yD2nyz88l-XJ2i1DCW3KtlLcaGnsksMZKezNI2u2YdceTcxL5_gsiyHphP0WUZSWj" alt="Hexadecimal code and cryptographic hashing matrix on dark monitor" class="card-thumb" width="350" height="150" loading="lazy" style="width: 100%; height: 140px; object-fit: cover; border-bottom: 1px solid rgb(56, 56, 56); margin-bottom: 14px;">
+            <span class="tag tag-intermediate">Intermediate</span>
+            <h3>Cryptography</h3>
+            <p>Ciphers, hashing standards, and public-key algorithms.</p>
+            <a href="#resources" class="card-link">View Module →</a>
+          </article>
+          <article class="card">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuATKzgbUn3o0ZYsyDJygNPbZDrT2BVyr42SMNl9qhHSRZI2O-jb_V9_fyeZ2rBs1VnWh_-iuoJ6VWwuI8PeURbUZiuiF1y3e6I_oylUeWXjUnkgrLVYLaIZRQOeX-nW3mQmp_60eiRwoNvZPVgiH85GZ1frlO4uEtgjpFruFdAqkkhGvpfqAia3AIdPYnAcIMxzWWDAlS3AwDAtfn1IRKv6vW4Q5gGAo3YhQqtraOy6" alt="Disassembled assembly code and binary interface in debugger" class="card-thumb" width="350" height="150" loading="lazy" style="width: 100%; height: 140px; object-fit: cover; border-bottom: 1px solid rgb(56, 56, 56); margin-bottom: 14px;">
+            <span class="tag tag-advanced">Advanced</span>
+            <h3>Reverse Engineering</h3>
+            <p>Decompilation, assembly basics, and binary disassembly.</p>
+            <a href="#resources" class="card-link">View Module →</a>
+          </article>
+          <article class="card">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYzeeomx7CXbTlmyrlNgVmVrA5SOd5QkTLS1T0CkEf6e2yvLhwdVV3WOo9eRj10PUlRxkJjpRalo4-Mv9X29VpMpbqMQTpZgWaUbaj9jrEtYYfA9qMEOwl510nv563xiF1cF5BhcHFiv0n92uk-HDM96c3Qg_OCLfkBWeeiPpON1KiORbe9qJILZ5Y9YiV4WH5fZYgRExoY6yTT65u6LERfRAUkbMj5GTgIhAENoIG" alt="Heavy metal padlock on glowing backlit computer keyboard" class="card-thumb" width="350" height="150" loading="lazy" style="width: 100%; height: 140px; object-fit: cover; border-bottom: 1px solid rgb(56, 56, 56); margin-bottom: 14px;">
+            <span class="tag tag-advanced">Advanced</span>
+            <h3>Privilege Escalation</h3>
+            <p>Kernel exploits, sudo misconfigurations, and SUID vectors.</p>
+            <a href="#resources" class="card-link">View Module →</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Challenges Section -->
+      <section id="challenges" aria-labelledby="challenges-heading">
+        <h2 id="challenges-heading">CTF Categories</h2>
+        <div class="challenges-grid">
+          <article class="challenge-box span-two">
+            <span class="tag tag-beginner">Web Category</span>
+            <h3>Web Application Security</h3>
+            <p>Exploit injection points, authentication bypasses, and session flaws.</p>
+            <ul class="challenge-list">
+              <li class="challenge-item">
+                <span>SQLi Cookie Portal</span>
+                <span class="challenge-points">50 pts</span>
+              </li>
+              <li class="challenge-item">
+                <span>Reflected Script Token</span>
+                <span class="challenge-points">100 pts</span>
+              </li>
+              <li class="challenge-item">
+                <span>JWT Secret Tampering</span>
+                <span class="challenge-points">150 pts</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="challenge-box">
+            <span class="tag tag-intermediate">Crypto</span>
+            <h3>Cryptography</h3>
+            <ul class="challenge-list">
+              <li class="challenge-item">
+                <span>Caesar Shift Matrix</span>
+                <span class="challenge-points">25 pts</span>
+              </li>
+              <li class="challenge-item">
+                <span>Weak RSA Exponent</span>
+                <span class="challenge-points">100 pts</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="challenge-box">
+            <span class="tag tag-intermediate">Forensics</span>
+            <h3>Digital Forensics</h3>
+            <ul class="challenge-list">
+              <li class="challenge-item">
+                <span>PCAP Stream Analysis</span>
+                <span class="challenge-points">75 pts</span>
+              </li>
+              <li class="challenge-item">
+                <span>Memory Dump Carving</span>
+                <span class="challenge-points">120 pts</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="challenge-box">
+            <span class="tag tag-advanced">Pwn</span>
+            <h3>Binary Exploitation</h3>
+            <ul class="challenge-list">
+              <li class="challenge-item">
+                <span>Stack Buffer Overflow</span>
+                <span class="challenge-points">200 pts</span>
+              </li>
+              <li class="challenge-item">
+                <span>Format String Bug</span>
+                <span class="challenge-points">250 pts</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="challenge-box">
+            <span class="tag tag-advanced">Reversing</span>
+            <h3>Reverse Engineering</h3>
+            <ul class="challenge-list">
+              <li class="challenge-item">
+                <span>Bytecode Keygen Crack</span>
+                <span class="challenge-points">150 pts</span>
+              </li>
+              <li class="challenge-item">
+                <span>ELF License Check</span>
+                <span class="challenge-points">180 pts</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="challenge-box">
+            <span class="tag tag-beginner">OSINT</span>
+            <h3>Open Intelligence</h3>
+            <ul class="challenge-list">
+              <li class="challenge-item">
+                <span>Geolocate Satellite Image</span>
+                <span class="challenge-points">50 pts</span>
+              </li>
+              <li class="challenge-item">
+                <span>WHOIS Archive Trail</span>
+                <span class="challenge-points">80 pts</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Tools Section -->
+      <section id="tools" aria-labelledby="tools-heading">
+        <h2 id="tools-heading">Essential Tools</h2>
+        <div class="tools-grid">
+          <a href="#tools" class="tool-link-card">
+            <div class="tool-name">Nmap</div>
+            <p class="tool-purpose">Network port scanner</p>
+          </a>
+          <a href="#tools" class="tool-link-card">
+            <div class="tool-name">Burp Suite</div>
+            <p class="tool-purpose">Web vulnerability interceptor</p>
+          </a>
+          <a href="#tools" class="tool-link-card">
+            <div class="tool-name">Metasploit</div>
+            <p class="tool-purpose">Penetration testing framework</p>
+          </a>
+          <a href="#tools" class="tool-link-card">
+            <div class="tool-name">Gobuster</div>
+            <p class="tool-purpose">URI directory brute-forcer</p>
+          </a>
+          <a href="#tools" class="tool-link-card">
+            <div class="tool-name">SQLmap</div>
+            <p class="tool-purpose">Automated SQL injection</p>
+          </a>
+          <a href="#tools" class="tool-link-card">
+            <div class="tool-name">Wireshark</div>
+            <p class="tool-purpose">Packet capture analyzer</p>
+          </a>
+          <a href="#tools" class="tool-link-card">
+            <div class="tool-name">Hashcat</div>
+            <p class="tool-purpose">Password hash cracker</p>
+          </a>
+          <a href="#tools" class="tool-link-card">
+            <div class="tool-name">Ghidra</div>
+            <p class="tool-purpose">Software reverse engineering</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- 5. Tutorials Section -->
+      <section id="tutorials" aria-labelledby="tutorials-heading">
+        <h2 id="tutorials-heading">Methodology Steps</h2>
+        <ol class="tutorial-steps">
+          <li class="tutorial-step">
+            <div class="tutorial-step-header">Reconnaissance</div>
+            <span>Gather public targets and identify perimeter assets.</span>
+          </li>
+          <li class="tutorial-step">
+            <div class="tutorial-step-header">Enumeration</div>
+            <span>Probe active services for unpatched security vulnerabilities.</span>
+          </li>
+          <li class="tutorial-step">
+            <div class="tutorial-step-header">Initial Foothold</div>
+            <span>Execute valid payloads to gain target access.</span>
+          </li>
+          <li class="tutorial-step">
+            <div class="tutorial-step-header">Privilege Escalation</div>
+            <span>Elevate standard permissions to system administrator.</span>
+          </li>
+          <li class="tutorial-step">
+            <div class="tutorial-step-header">Audit Reporting</div>
+            <span>Document findings, proof-of-concept steps, and remediation advice.</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 6. Multimedia Section -->
+      <section id="multimedia" aria-labelledby="multimedia-heading">
+        <h2 id="multimedia-heading">Multimedia Briefings</h2>
+        <div class="media-container">
+          <div>
+            <h3>Protocol Walkthrough</h3>
+            <video controls="" preload="none" poster="https://lh3.googleusercontent.com/aida-public/AB6AXuBzwmDTOUIHSprT-aC_uml1_RuXNv4XlI2Oi1b51u8e-jJrlxCTbPPGEdjUb3SaQntbQ5hpcanw3pSBHmPsZ0r91BGlf25ZhKskcZIG3eCrsjbqdkBTxnHkObbCMj3NkyNSgyQZgHVg68GTnexAAvC5HaipamMMQ75LzlzUKwR5R91jOD5AXKwxBhDVAg-FcTmx3XbQWy_oaP8zQ1zR3MbVq_pk36TURJfzrFUmL95I">
+              <source src="video/walkthrough.mp4" type="video/mp4">
+              Your browser does not support HTML5 video.
+            </video>
+            <h3 style="margin-top: 14px;">Audio Briefing</h3>
+            <audio controls="" preload="none">
+              <source src="audio/security-podcast.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+          <div>
+            <figure>
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe6uNs6p4k2zGjn_0txODAVliDIKQ6pPCx5YrDhJJazFkOShmUKzRgXGBvUbxgAEYNlPv74bXk_KwIqsNTlNgUhDsSh3Is9kv54G1c-T0dKZ1NKddamc_PEEJMK3E8g0r8yZXeX57AtkFvXTD2zMWtNiwngAyyWHPQ5tEB7w9NccIrkaSTnHiajsMnkmO9MYHLJyk28M5x_8fmzO0jJVIFJX_LAHaghBMLk2jA2UVI" alt="Datacenter server rack with glowing LED activity lights and organized network ethernet patch cables" width="350" height="180" loading="lazy" style="width: 100%; height: 160px; object-fit: cover; border: 1px solid rgb(56, 56, 56);">
+              <figcaption>Fig 1. Isolated network segmentation audit schematic.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Stacked Sidebar / Aside -->
+    <aside aria-label="Quick Updates and Pathways">
+      <section class="widget" aria-labelledby="mobile-announcements">
+        <h3 id="mobile-announcements">Announcements</h3>
+        <ul class="announcement-list">
+          <li class="announcement-item">
+            <div class="announcement-meta">10 Oct 2025</div>
+            New beginner Web CTF challenges released.
+          </li>
+          <li class="announcement-item">
+            <div class="announcement-meta">02 Oct 2025</div>
+            Network scanner module updated for students.
+          </li>
+          <li class="announcement-item">
+            <div class="announcement-meta">28 Sep 2025</div>
+            Scheduled maintenance completed successfully.
+          </li>
+        </ul>
+      </section>
+
+      <section class="widget" aria-labelledby="mobile-path">
+        <h3 id="mobile-path">Learning Path</h3>
+        <ul class="path-list">
+          <li class="path-item">Fundamentals</li>
+          <li class="path-item">Web Security</li>
+          <li class="path-item">Network Defense</li>
+          <li class="path-item">Active Directory</li>
+          <li class="path-item">Exploit Development</li>
+        </ul>
+      </section>
+
+      <section class="widget" aria-labelledby="mobile-quicklinks">
+        <h3 id="mobile-quicklinks">Quick Links</h3>
+        <ul class="quicklink-list">
+          <li><a href="#resources">Starter Documentation</a></li>
+          <li><a href="#challenges">Flag Submission Rulebook</a></li>
+          <li><a href="#tools">Tool Installation Script</a></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Mobile Footer -->
+  <footer>
+    <div class="site-wrapper footer-inner">
+      <div class="footer-brand">
+        <!-- Shield-only icon -->
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkUq-rRXsVHHNt5phvs1ZCO8Wu7sYxPfAqz8DXRpJnhUE4tM5-1NVQjycBmDqrkwIsmQHU8C4Volf5QR9En21erYZ0eanEJW7S3Um_NqWKeDaj5kzJdUqaXy-I9rKj5LeXDdnyEgjqDL_O0koenmfbQaAoOl6daoIxAKFnR7DvfAqr8R7YcR_8tsq2RRzNz6KeiWdD7J20tkJTh2mNbvEByi5gRBPVEnJhQc0De5OJlDZQlLfCXJxDag" alt="Gyan Bahadur Shield Icon" width="40" height="40" loading="lazy">
+        <p style="font-size: 0.75rem; margin: 0;">Offensive security learning platform for students.</p>
+      </div>
+      <div class="footer-links-grid">
+        <div class="footer-col">
+          <h4>Sections</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#resources">Resources</a></li>
+            <li><a href="#challenges">Challenges</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Modules</h4>
+          <ul>
+            <li><a href="#tools">Tools</a></li>
+            <li><a href="#tutorials">Tutorials</a></li>
+            <li><a href="#multimedia">Media</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Ethics</a></li>
+            <li><a href="#">Academic</a></li>
+            <li><a href="#">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="site-wrapper copyright-row">
+      © 2025 Gyan Bahadur. Pure semantic HTML and CSS.
+    </div>
+  </footer>
+
+
+
+
+</body></html>
