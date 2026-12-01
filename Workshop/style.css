@@ -80,6 +80,11 @@ section:last-of-type { border-bottom: 0; margin-bottom: 0; }
 .tag-intermediate { border-color: #f57f17; color: #ffb74d; }
 .tag-advanced { border-color: var(--accent-color); color: #ef9a9a; }
 
+/* Course at a glance */
+.glance-section .challenge-list { gap: 8px; margin-top: 16px; }
+.glance-section .challenge-item { background: var(--surface-color); padding: 8px 16px; }
+.glance-section .challenge-points { display: block; margin-top: 16px; }
+
 /* Challenges */
 .span-two { border-left: 2px solid var(--accent-color); grid-column: span 2; }
 .challenge-item { align-items: center; background: var(--surface-nested); border: 1px solid var(--border-color); border-radius: 2px; display: flex; justify-content: space-between; padding: 6px 8px; }

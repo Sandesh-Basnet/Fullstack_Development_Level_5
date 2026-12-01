@@ -1,3 +1,48 @@
+<?php 
+require_once 'functions.php';
+$featuredCourses = [
+  ["title" => "Networking Basics",
+  "description" => "Master TCP/IP subnetting, ports, and protocols.",
+  "image" => "assets/images/card-networking.png",
+  "alt" => "Network patch panel and connected ethernet cables",
+  "category" => ["Level" => "Beginner", "Length" => "4 weeks"]
+  ],
+  ["title" => "Linux Essentials",
+  "description" => "Core terminal commands, permissions, and shell scripting.",
+  "image" => "assets/images/card-linux.png",
+  "alt" => "Linux terminal window running system monitoring commands on laptop",
+  "category" => ["Level" => "Beginner", "Length" => "3 weeks"]
+  ],
+  ["title" => "Web Security",
+  "description" => "OWASP Top 10 vulnerabilities and manual testing.",
+  "image" => "assets/images/card-web-security.png",
+  "alt" => "Web developer inspecting application source code on monitor",
+  "category" => ["Level" => "Intermediate","Length" => "5 weeks"]
+  ],
+  ["title" => "Cryptography",
+  "description" => "Ciphers, hashing standards, and public-key algorithms.",
+  "image" => "assets/images/card-cryptography.png",
+  "alt" => "Hexadecimal code and cryptographic hashing matrix on dark monitor",
+  "category" => ["Level" => "Intermediate","Length" => "4 weeks"]
+  ],
+  ["title" => "Reverse Engineering",
+  "description" => "Decompilation, assembly basics, and binary disassembly.",
+  "image" => "assets/images/card-reverse-engineering.png",
+  "alt" => "Disassembled assembly code and binary interface in debugger",
+  "category" => ["Level" => "Advanced","Length" => "6 weeks"]
+  ],
+  ["title" => "Privilege Escalation",
+  "description" => "Kernel exploits, sudo misconfigurations, and SUID vectors.",
+  "image" => "assets/images/card-privilege-escalation.png",
+  "alt" => "Heavy metal padlock on glowing backlit computer keyboard",
+  "category" => ["Level" => "Advanced","Length" => "5 weeks"]
+  ]
+];
+$beginnerCourses = getCoursesByLevel($featuredCourses,"Beginner");
+$courseSummaries = getCourseSummaries($featuredCourses);
+$totalWeeks = getTotalWeeks($featuredCourses);
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -44,62 +89,44 @@
       <!-- Resources -->
       <section id="resources">
         <h2 id="resources-heading">Curated Resources</h2>
-        <div class="cards-grid">
-          <article class="card">
-            <img class="card-thumb" src="assets/images/card-networking.png" alt="Network patch panel and connected ethernet cables" width="380" height="160" loading="lazy">
+        <div class="cards-grid">  
+          <?php foreach ($featuredCourses as $course): ?> 
+            <article class="card">
+              <img class="card-thumb" src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>" width="380" height="160" loading="lazy">
             <div>
-              <span class="tag tag-beginner">Beginner</span>
-              <h3>Networking Basics</h3>
-              <p>Master TCP/IP subnetting, ports, and protocols.</p>
+              <span class="tag tag-<?= strtolower($course["category"]["Level"]) ?>"><?= $course["category"]["Level"] ?></span>
+              <h3><?= $course["title"] ?></h3>
+              <p><?= $course["description"] ?></p>
             </div>
             <a class="card-link" href="#resources">View Module →</a>
-          </article>
-          <article class="card">
-            <img class="card-thumb" src="assets/images/card-linux.png" alt="Linux terminal window running system monitoring commands on laptop" width="380" height="160" loading="lazy">
-            <div>
-              <span class="tag tag-beginner">Beginner</span>
-              <h3>Linux Essentials</h3>
-              <p>Core terminal commands, permissions, and shell scripting.</p>
-            </div>
-            <a class="card-link" href="#resources">View Module →</a>
-          </article>
-          <article class="card">
-            <img class="card-thumb" src="assets/images/card-web-security.png" alt="Web developer inspecting application source code on monitor" width="380" height="160" loading="lazy">
-            <div>
-              <span class="tag tag-intermediate">Intermediate</span>
-              <h3>Web Security</h3>
-              <p>OWASP Top 10 vulnerabilities and manual testing.</p>
-            </div>
-            <a class="card-link" href="#resources">View Module →</a>
-          </article>
-          <article class="card">
-            <img class="card-thumb" src="assets/images/card-cryptography.png" alt="Hexadecimal code and cryptographic hashing matrix on dark monitor" width="380" height="160" loading="lazy">
-            <div>
-              <span class="tag tag-intermediate">Intermediate</span>
-              <h3>Cryptography</h3>
-              <p>Ciphers, hashing standards, and public-key algorithms.</p>
-            </div>
-            <a class="card-link" href="#resources">View Module →</a>
-          </article>
-          <article class="card">
-            <img class="card-thumb" src="assets/images/card-reverse-engineering.png" alt="Disassembled assembly code and binary interface in debugger" width="380" height="160" loading="lazy">
-            <div>
-              <span class="tag tag-advanced">Advanced</span>
-              <h3>Reverse Engineering</h3>
-              <p>Decompilation, assembly basics, and binary disassembly.</p>
-            </div>
-            <a class="card-link" href="#resources">View Module →</a>
-          </article>
-          <article class="card">
-            <img class="card-thumb" src="assets/images/card-privilege-escalation.png" alt="Heavy metal padlock on glowing backlit computer keyboard" width="380" height="160" loading="lazy">
-            <div>
-              <span class="tag tag-advanced">Advanced</span>
-              <h3>Privilege Escalation</h3>
-              <p>Kernel exploits, sudo misconfigurations, and SUID vectors.</p>
-            </div>
-            <a class="card-link" href="#resources">View Module →</a>
-          </article>
+            </article>
+          <?php endforeach; ?>
         </div>
+      </section>
+      <section id="beginner">
+        <h2>Beginner Courses</h2>
+        <div class ="cards-grid">
+          <?php foreach ($beginnerCourses as $course): ?> 
+            <article class="card">
+              <img class="card-thumb" src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>" width="380" height="160" loading="lazy">
+            <div>
+              <span class="tag tag-<?= strtolower($course["category"]["Level"]) ?>"><?= $course["category"]["Level"] ?></span>
+              <h3><?= $course["title"] ?></h3>
+              <p><?= $course["description"] ?></p>
+            </div>
+            <a class="card-link" href="#resources">View Module →</a>
+            </article>
+          <?php endforeach; ?>
+        </div>
+      </section>
+      <section id ="glance" class="glance-section">
+        <h2> Course at a Glance </h2>
+        <ul class="challenge-list">
+          <?php foreach($courseSummaries as $summary): ?>
+            <li class="challenge-item"><?=$summary?></li>
+          <?php endforeach; ?>
+        </ul>
+        <p class="challenge-points">Total study time: <?= $totalWeeks ?> weeks</p>
       </section>
       <!-- Challenges -->
       <section id="challenges">
