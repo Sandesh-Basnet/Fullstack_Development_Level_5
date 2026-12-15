@@ -1,46 +1,96 @@
-<?php 
-require_once 'functions.php';
-$featuredCourses = [
-  ["title" => "Networking Basics",
-  "description" => "Master TCP/IP subnetting, ports, and protocols.",
-  "image" => "assets/images/card-networking.png",
-  "alt" => "Network patch panel and connected ethernet cables",
-  "category" => ["Level" => "Beginner", "Length" => "4 weeks"]
-  ],
-  ["title" => "Linux Essentials",
-  "description" => "Core terminal commands, permissions, and shell scripting.",
-  "image" => "assets/images/card-linux.png",
-  "alt" => "Linux terminal window running system monitoring commands on laptop",
-  "category" => ["Level" => "Beginner", "Length" => "3 weeks"]
-  ],
-  ["title" => "Web Security",
-  "description" => "OWASP Top 10 vulnerabilities and manual testing.",
-  "image" => "assets/images/card-web-security.png",
-  "alt" => "Web developer inspecting application source code on monitor",
-  "category" => ["Level" => "Intermediate","Length" => "5 weeks"]
-  ],
-  ["title" => "Cryptography",
-  "description" => "Ciphers, hashing standards, and public-key algorithms.",
-  "image" => "assets/images/card-cryptography.png",
-  "alt" => "Hexadecimal code and cryptographic hashing matrix on dark monitor",
-  "category" => ["Level" => "Intermediate","Length" => "4 weeks"]
-  ],
-  ["title" => "Reverse Engineering",
-  "description" => "Decompilation, assembly basics, and binary disassembly.",
-  "image" => "assets/images/card-reverse-engineering.png",
-  "alt" => "Disassembled assembly code and binary interface in debugger",
-  "category" => ["Level" => "Advanced","Length" => "6 weeks"]
-  ],
-  ["title" => "Privilege Escalation",
-  "description" => "Kernel exploits, sudo misconfigurations, and SUID vectors.",
-  "image" => "assets/images/card-privilege-escalation.png",
-  "alt" => "Heavy metal padlock on glowing backlit computer keyboard",
-  "category" => ["Level" => "Advanced","Length" => "5 weeks"]
-  ]
-];
-$beginnerCourses = getCoursesByLevel($featuredCourses,"Beginner");
-$courseSummaries = getCourseSummaries($featuredCourses);
-$totalWeeks = getTotalWeeks($featuredCourses);
+<?php
+require __DIR__ . '/connect.php';
+require __DIR__ . '/functions.php';
+
+// Search and filter
+$q = filter_var($_GET['q'] ?? '', FILTER_SANITIZE_STRING);
+$level = filter_var($_GET['level'] ?? '', FILTER_VALIDATE_INT);
+
+// Fetch levels for dropdown
+$levelsStmt = $pdo->query('SELECT LevelID, LevelName FROM CourseLevel_gyan_bahadur ORDER BY LevelID');
+$levels = $levelsStmt->fetchAll();
+
+// Build WHERE clauses for filtered query
+$where = '';
+$params = [];
+
+if (!empty($q)) {
+    $where .= ' AND c.Title LIKE :q';
+    $params[':q'] = '%' . $q . '%';
+}
+
+if ($level !== false && $level !== '') {
+    $where .= ' AND c.LevelID = :level';
+    $params[':level'] = (int)$level;
+}
+
+// Count total for pagination
+$countSql = 'SELECT COUNT(*) FROM Course_gyan_bahadur c INNER JOIN CourseLevel_gyan_bahadur l ON c.LevelID = l.LevelID WHERE 1=1' . $where;
+$stmt = $pdo->prepare($countSql);
+$stmt->execute($params);
+$total = $stmt->fetchColumn();
+
+// Pagination
+$perPage = 3;
+$page = filter_var($_GET['page'] ?? 1, FILTER_VALIDATE_INT) ?: 1;
+
+// Count total records for pagination
+$totalRecords = $total;
+
+// Calculate total pages
+$totalPages = max(1, (int) ceil($totalRecords / $perPage));
+
+// Clamp page number
+$page = max(1, min($page, $totalPages));
+
+// Calculate offset
+$offset = ($page > 1) ? ($page * $perPage - $perPage) : 0;
+
+// Build base params for pagination URLs
+$baseParams = [];
+if ($q !== '') { $baseParams['q'] = $q; }
+if ($level !== false && $level !== '') { $baseParams['level'] = $level; }
+
+// Prev and Next URLs
+$prevUrl = 'index.php?' . http_build_query(array_merge($baseParams, ['page' => $page - 1]));
+$nextUrl = 'index.php?' . http_build_query(array_merge($baseParams, ['page' => $page + 1]));
+
+// Main query for Curated Resources with pagination
+$mainWhere = '1=1' . $where;
+$mainSql = 'SELECT c.CourseID, c.Title, c.Description, c.Image, c.AltText,
+             c.LengthWeeks, c.ThumbnailFile, l.LevelName
+          FROM Course_gyan_bahadur c
+          INNER JOIN CourseLevel_gyan_bahadur l ON c.LevelID = l.LevelID
+          WHERE ' . $mainWhere . ' ORDER BY c.CourseID LIMIT :offset, :perPage';
+
+$stmt = $pdo->prepare($mainSql);
+$stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+$stmt->bindValue(':perPage', $perPage, PDO::PARAM_INT);
+foreach ($params as $name => $val) {
+    $stmt->bindValue($name, $val);
+}
+$stmt->execute();
+$courses = $stmt->fetchAll();
+
+// All courses (for Course at a Glance - unpaginated, unaffected by filter)
+$allSql = 'SELECT c.CourseID, c.Title, c.Description, c.Image, c.AltText,
+            c.LengthWeeks, c.ThumbnailFile, l.LevelName
+         FROM Course_gyan_bahadur c
+         INNER JOIN CourseLevel_gyan_bahadur l ON c.LevelID = l.LevelID
+         ORDER BY c.CourseID';
+$allStmt = $pdo->prepare($allSql);
+$allStmt->execute();
+$allCourses = $allStmt->fetchAll();
+
+// Beginner courses (unpaginated, unaffected by filter)
+$beginnerSql = 'SELECT c.CourseID, c.Title, c.Description, c.Image, c.AltText,
+                 c.LengthWeeks, c.ThumbnailFile, l.LevelName
+          FROM Course_gyan_bahadur c
+          INNER JOIN CourseLevel_gyan_bahadur l ON c.LevelID = l.LevelID
+          WHERE l.LevelName = :level ORDER BY c.CourseID';
+$beginnerStmt = $pdo->prepare($beginnerSql);
+$beginnerStmt->execute(['level' => 'Beginner']);
+$beginnerCourses = $beginnerStmt->fetchAll();
 ?>
 
 <!DOCTYPE html>
@@ -69,6 +119,7 @@ $totalWeeks = getTotalWeeks($featuredCourses);
           <li><a href="#tools">Tools</a></li>
           <li><a href="#tutorials">Tutorials</a></li>
           <li><a href="#multimedia">Multimedia</a></li>
+          <li><a href="add.php">Add course</a></li>
         </ul>
       </nav>
     </div>
@@ -88,46 +139,95 @@ $totalWeeks = getTotalWeeks($featuredCourses);
       </section>
       <!-- Resources -->
       <section id="resources">
-        <h2 id="resources-heading">Curated Resources</h2>
-        <div class="cards-grid">  
-          <?php foreach ($featuredCourses as $course): ?> 
-            <article class="card">
-              <img class="card-thumb" src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>" width="380" height="160" loading="lazy">
-            <div>
-              <span class="tag tag-<?= strtolower($course["category"]["Level"]) ?>"><?= $course["category"]["Level"] ?></span>
-              <h3><?= $course["title"] ?></h3>
-              <p><?= $course["description"] ?></p>
-            </div>
-            <a class="card-link" href="#resources">View Module →</a>
-            </article>
-          <?php endforeach; ?>
+  <h2 id="resources-heading">Curated Resources</h2>
+
+  <!-- Search and filter form -->
+  <form method="get" class="search-form">
+    <div>
+      <input type="text" name="q" value="<?= htmlspecialchars($q) ?>" placeholder="Search by title...">
+      <select name="level">
+        <option value="">All levels</option>
+        <?php foreach ($levels as $lvl): ?>
+          <option value="<?= $lvl['LevelID'] ?>" <?= $level == $lvl['LevelID'] ? 'selected' : '' ?>>
+            <?= htmlspecialchars($lvl['LevelName']) ?>
+          </option>
+        <?php endforeach; ?>
+      </select>
+      <a class="btn-primary" href="index.php">Reset</a>
+    </div>
+  </form>
+
+  <div class="cards-grid">
+    <?php if (!$courses): ?>
+      <p>No records found.</p>
+    <?php endif; ?>
+    <?php foreach ($courses as $course): ?>
+      <article class="card">
+        <?php if (!empty($course['ThumbnailFile'])): ?>
+          <img class="card-thumb" src="uploads/<?= rawurlencode($course['ThumbnailFile']) ?>" alt="<?= htmlspecialchars($course['AltText'] ?? '') ?>" width="380" height="160" loading="lazy">
+        <?php else: ?>
+          <img class="card-thumb" src="<?= htmlspecialchars($course['Image'] ?? '') ?>" alt="<?= htmlspecialchars($course['AltText'] ?? '') ?>" width="380" height="160" loading="lazy">
+        <?php endif; ?>
+        <div>
+          <span class="tag tag-<?= htmlspecialchars(strtolower($course['LevelName'])) ?>"><?= htmlspecialchars($course['LevelName']) ?></span>
+          <h3><?= htmlspecialchars($course['Title']) ?></h3>
+          <p><?= htmlspecialchars($course['Description']) ?></p>
         </div>
-      </section>
-      <section id="beginner">
-        <h2>Beginner Courses</h2>
-        <div class ="cards-grid">
-          <?php foreach ($beginnerCourses as $course): ?> 
-            <article class="card">
-              <img class="card-thumb" src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>" width="380" height="160" loading="lazy">
-            <div>
-              <span class="tag tag-<?= strtolower($course["category"]["Level"]) ?>"><?= $course["category"]["Level"] ?></span>
-              <h3><?= $course["title"] ?></h3>
-              <p><?= $course["description"] ?></p>
-            </div>
-            <a class="card-link" href="#resources">View Module →</a>
-            </article>
-          <?php endforeach; ?>
+        <a class="card-link" href="#resources">View Module →</a>
+        <div>
+          <a class="btn-primary" href="edit.php?id=<?= (int) $course['CourseID'] ?>">Edit</a>
+          <a class="btn-primary" href="delete.php?id=<?= (int) $course['CourseID'] ?>">Delete</a>
         </div>
-      </section>
-      <section id ="glance" class="glance-section">
-        <h2> Course at a Glance </h2>
-        <ul class="challenge-list">
-          <?php foreach($courseSummaries as $summary): ?>
-            <li class="challenge-item"><?=$summary?></li>
-          <?php endforeach; ?>
-        </ul>
-        <p class="challenge-points">Total study time: <?= $totalWeeks ?> weeks</p>
-      </section>
+      </article>
+    <?php endforeach; ?>
+  </div>
+
+<!-- Pagination -->
+  <div class="pagination">
+    <?php if ($page > 1): ?>
+      <a href="<?= htmlspecialchars($prevUrl) ?>#resources">← Prev</a>
+    <?php endif; ?>
+    <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+      <?php $active = ($i == $page) ? ' class="active"' : ''; ?>
+      <a href="<?= htmlspecialchars('index.php?' . http_build_query(array_merge($baseParams, ['page' => $i]))) ?>#resources"<?= $active ?>><?= $i ?></a>
+    <?php endfor; ?>
+    <?php if ($page < $totalPages): ?>
+      <a href="<?= htmlspecialchars($nextUrl) ?>#resources">Next →</a>
+    <?php endif; ?>
+  </div>
+</section>
+        <section id="beginner">
+  <h2>Beginner Courses</h2>
+  <div class="cards-grid">
+    <?php if (!$beginnerCourses): ?>
+      <p>No records found.</p>
+    <?php endif; ?>
+    <?php foreach ($beginnerCourses as $course): ?>
+      <article class="card">
+        <?php if (!empty($course['ThumbnailFile'])): ?>
+          <img class="card-thumb" src="uploads/<?= rawurlencode($course['ThumbnailFile']) ?>" alt="<?= htmlspecialchars($course['AltText'] ?? '') ?>" width="380" height="160" loading="lazy">
+        <?php else: ?>
+          <img class="card-thumb" src="<?= htmlspecialchars($course['Image'] ?? '') ?>" alt="<?= htmlspecialchars($course['AltText'] ?? '') ?>" width="380" height="160" loading="lazy">
+        <?php endif; ?>
+        <div>
+          <span class="tag tag-<?= htmlspecialchars(strtolower($course['LevelName'])) ?>"><?= htmlspecialchars($course['LevelName']) ?></span>
+          <h3><?= htmlspecialchars($course['Title']) ?></h3>
+          <p><?= htmlspecialchars($course['Description']) ?></p>
+          <a class="card-link" href="#resources">View Module →</a>
+        </div>
+      </article>
+    <?php endforeach; ?>
+  </div>
+</section>
+        <section id="glance" class="glance-section">
+  <h2>Course at a Glance</h2>
+  <ul class="challenge-list">
+    <?php foreach ($allCourses as $course): ?>
+      <li class="challenge-item"><?= htmlspecialchars($course['Title']) ?> (<?= htmlspecialchars(formatDuration((int) $course['LengthWeeks'])) ?>)</li>
+    <?php endforeach; ?>
+  </ul>
+  <p class="challenge-points">Total study time: <?= (int) $pdo->query('SELECT SUM(LengthWeeks) FROM Course_gyan_bahadur')->fetchColumn() ?> weeks</p>
+</section>
       <!-- Challenges -->
       <section id="challenges">
         <h2 id="challenges-heading">CTF Categories</h2>
@@ -285,7 +385,7 @@ $totalWeeks = getTotalWeeks($featuredCourses);
           <li><a href="#tools">Tools</a></li>
           <li><a href="#tutorials">Tutorials</a></li>
           <li><a href="#multimedia">Multimedia</a></li>
-        </ul>
+        </code></ul>
       </div>
       <div class="footer-col">
         <h4>Legal</h4>
