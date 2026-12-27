@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/auth_check.php';
 require __DIR__ . '/connect.php';
+require __DIR__ . '/blade.php';
 require __DIR__ . '/functions.php';
 
 $errors = [];
@@ -119,75 +120,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $levels = $pdo->query('SELECT LevelID, LevelName FROM CourseLevel_gyan_bahadur ORDER BY LevelID')->fetchAll();
-?><!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Gyan Bahadur - Add Course">
-  <title>Gyan Bahadur - Add Course</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+$username = $_SESSION['username'] ?? null;
 
-<?php include 'header.php'; ?>
-
-<div class="site-wrapper">
-  <div class="page-content">
-    <main id="main-content">
-      <section id="home">
-        <article class="hero-banner">
-          <h1 id="home-heading">Add Course</h1>
-          <form method="post" enctype="multipart/form-data" style="max-width: 720px;">
-            <div style="margin-bottom: 1rem;">
-              <label>Title</label>
-              <input type="text" name="title" value="<?= htmlspecialchars($title) ?>" required>
-            </div>
-            <div style="margin-bottom: 1rem;">
-              <label>Description</label>
-              <textarea name="description"><?= htmlspecialchars($description) ?></textarea>
-            </div>
-            <div style="margin-bottom: 1rem;">
-              <label>Alt text</label>
-              <input type="text" name="alt_text" value="<?= htmlspecialchars($altText) ?>" maxlength="255">
-            </div>
-            <div style="margin-bottom: 1rem;">
-              <label>Length (weeks)</label>
-              <input type="number" name="length_weeks" value="<?= htmlspecialchars($lengthWeeks) ?>" min="1" required>
-            </div>
-            <div style="margin-bottom: 1rem;">
-              <label>Level</label>
-              <select name="level_id">
-                <option value="">Select a level</option>
-                <?php foreach ($levels as $lvl): ?>
-                  <option value="<?= $lvl['LevelID'] ?>" <?= $levelId == $lvl['LevelID'] ? 'selected' : '' ?>>
-                    <?= htmlspecialchars($lvl['LevelName']) ?>
-                  </option>
-                <?php endforeach; ?>
-              </select>
-            </div>
-            <div style="margin-bottom: 1rem;">
-              <label>Thumbnail</label>
-              <input type="file" name="file" accept="image/jpeg,image/png,image/webp">
-              <small style="color: var(--text-muted);">Max 2 MB, JPEG/PNG/WebP only</small>
-            </div>
-            <?php if (!empty($errors)): ?>
-              <ul class="errors">
-                <?php foreach ($errors as $error): ?>
-                  <li><?= htmlspecialchars($error) ?></li>
-                <?php endforeach; ?>
-              </ul>
-            <?php endif; ?>
-            <div style="display: flex; gap: 12px;">
-              <button type="submit" class="btn-primary">Add course</button>
-              <a href="index.php" class="secondary-btn">Cancel</a>
-            </div>
-          </form>
-        </article>
-      </section>
-    </main>
-  </div>
-</div>
-<?php include "footer.php"; ?>
-</body>
-</html>
+echo $blade->run('add', ['title' => $title, 'description' => $description, 'altText' => $altText, 'lengthWeeks' => $lengthWeeks, 'levelId' => $levelId, 'thumbnailFile' => $thumbnailFile, 'errors' => $errors, 'levels' => $levels, 'username' => $username]);

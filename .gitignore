@@ -1,0 +1,10 @@
+vendor/
+cache/*
+!cache/.gitkeep
+Workshop/cache/*
+!Workshop/cache/.gitkeep
+Tutorial/config.php
+Tutorial/uploads/*
+Workshop/config.php
+Workshop/uploads/*
+!Workshop/uploads/.gitkeep
