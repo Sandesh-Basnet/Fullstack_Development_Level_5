@@ -20,6 +20,8 @@ $title = htmlspecialchars($course['Title']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
+        $stmt = $pdo->prepare('DELETE FROM Resource_gyan_bahadur WHERE CourseID = :id');
+        $stmt->execute(['id' => $id]);
         $stmt = $pdo->prepare('DELETE FROM Course_gyan_bahadur WHERE CourseID = :id');
         $stmt->execute(['id' => $id]);
         if ($course['ThumbnailFile']) {
